@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Song</title>
+    <link rel="stylesheet" th:href="@{/app.css}">
+</head>
+<body>
+<header>
+    <h1>Song details</h1>
+    <a th:href="@{/music}">&larr; Home</a>
+</header>
+
+<div th:with="r=${#lists.isEmpty(rows) ? null : rows.get(0)}">
+    <section class="row">
+        <div class="cover" th:if="${r != null and r.get('img') != null}">
+            <img th:src="${r.get('img')}" alt="cover"/>
+        </div>
+        <div class="meta">
+            <h2 th:text="${r != null ? r.get('title') : 'Unknown'}">Title</h2>
+            <p><strong>Artist:</strong> <span th:text="${r != null ? r.get('artistName') : '—'}">Artist</span></p>
+            <p><strong>Album:</strong>
+                <span th:if="${r != null and r.get('album') != null}">
+          <a th:href="@{/music/album/tracks(iri=${r.get('album')})}"
+             th:text="${r.get('albumTitle')} ?: 'Open album'">Album</a>
+        </span>
+                <span th:if="${r == null or r.get('album') == null}">—</span>
+            </p>
+            <p class="iri"><strong>IRI:</strong> <span th:text="${iri}">iri</span></p>
+        </div>
+    </section>
+
+    <section>
+        <h3>Abstract</h3>
+        <p th:text="${r != null ? r.get('abstract') : 'No abstract'}">Abstract</p>
+    </section>
+</div>
+</body>
+</html>

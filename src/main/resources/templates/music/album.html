@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Album</title>
+    <link rel="stylesheet" th:href="@{/app.css}">
+</head>
+<body>
+<header>
+    <h1>Album tracks</h1>
+    <a th:href="@{/music}">&larr; Home</a>
+</header>
+
+<p class="iri"><strong>Album IRI:</strong> <span th:text="${iri}">iri</span></p>
+
+<table>
+    <thead>
+    <tr><th>#</th><th>Track</th><th>IRI</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="r,idx : ${rows}">
+        <td th:text="${idx.index + 1}">1</td>
+        <td th:text="${r.get('trackTitle')} ?: '—'">Track Title</td>
+        <td><a th:href="@{/music/song(iri=${r.get('track')})}" th:text="${r.get('track')}">IRI</a></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

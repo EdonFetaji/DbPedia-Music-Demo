@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Music Demo</title>
+    <link rel="stylesheet" th:href="@{/app.css}">
+</head>
+<body>
+<header><h1>DBpedia Music Demo</h1></header>
+
+<section class="card">
+    <h2>Find songs by year</h2>
+    <form method="get" th:action="@{/music/songs}">
+        <label>Year <input type="number" name="year" value="2025" min="1900" max="2100" required></label>
+        <label>Limit <input type="number" name="limit" value="25" min="1" max="200"></label>
+        <label>Offset <input type="number" name="offset" value="0" min="0"></label>
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+<p class="hint">
+    Examples: try year=2010, 2015, 2020. Click a song to see details, then open its album.
+</p>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="'Songs in ' + ${year}">Songs</title>
+  <link rel="stylesheet" th:href="@{/app.css}">
+</head>
+<body>
+<header>
+  <h1 th:text="'Songs released in ' + ${year}">Songs</h1>
+  <a th:href="@{/music}">&larr; Back</a>
+</header>
+
+<table>
+  <thead>
+  <tr>
+    <th>Title</th>
+    <th>Artist</th>
+    <th>Genre</th>
+    <th>Date</th>
+    <th>Open</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="r : ${rows}">
+    <td th:text="${r.get('title')} ?: '—'">title</td>
+    <td th:text="${r.get('artistName')} ?: '—'">artist</td>
+    <td th:text="${r.get('genreName')} ?: '—'">genre</td>
+    <td th:text="${r.get('pubDate')} ?: '—'">date</td>
+    <td>
+      <a th:href="@{/music/song(iri=${r.get('song')})}">Song</a>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+<div class="pager">
+  <a th:href="@{/music/songs(year=${year},limit=${limit},offset=${T(java.lang.Math).max(0, offset - limit)})}">Prev</a>
+  <span th:text="'Offset ' + ${offset}"></span>
+  <a th:href="@{/music/songs(year=${year},limit=${limit},offset=${offset + limit})}">Next</a>
+</div>
+</body>
+</html>
